@@ -29,12 +29,12 @@ export function BrandLogo({
   const isDark = surface === "dark";
 
   return (
-    <span className="inline-flex items-center gap-3">
+    <span className="inline-flex shrink-0 items-center gap-3">
       <span
         className={
           isDark
-            ? "inline-flex items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-sm"
-            : "inline-flex items-center justify-center"
+            ? "inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-sm"
+            : "inline-flex shrink-0 items-center justify-center"
         }
       >
         <Image
@@ -50,7 +50,7 @@ export function BrandLogo({
       {showText && (
         <span className="flex flex-col leading-tight">
           <span
-            className={`text-base font-bold tracking-tight sm:text-lg ${
+            className={`whitespace-nowrap text-base font-bold tracking-tight sm:text-lg ${
               isDark ? "text-white" : "text-brand-navy"
             }`}
           >
