@@ -17,6 +17,7 @@ export interface ServiceItem {
   id: string;
   slug: string;
   title: string;
+  idealFor: string;
   summary: string;
   highlights: string[];
   modalities: AttendanceModality[];
@@ -32,6 +33,36 @@ export interface SolutionDemo {
   approach: string;
   stack: string[];
   icon: ServiceIconKey;
+}
+
+export interface WorkPillar {
+  title: string;
+  description: string;
+  icon: ServiceIconKey;
+}
+
+export interface HomeContent {
+  hero: {
+    badge: string;
+    headline: string;
+    subheadline: string;
+    highlights: string[];
+    primaryCtaLabel: string;
+    secondaryCtaLabel: string;
+  };
+  servicesSection: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    ctaText: string;
+    ctaButtonLabel: string;
+  };
+  about: {
+    eyebrow: string;
+    title: string;
+    paragraphs: string[];
+    pillars: WorkPillar[];
+  };
 }
 
 export interface QuoteFormPayload {
