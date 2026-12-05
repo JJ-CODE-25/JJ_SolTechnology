@@ -24,15 +24,25 @@ export interface ServiceItem {
   icon: ServiceIconKey;
 }
 
-export interface SolutionDemo {
+/**
+ * Concepto demostrativo de solución.
+ * Preparado con campos opcionales para incorporar proyectos reales,
+ * capturas, resultados y testimonios en futuras etapas.
+ */
+export interface SolutionConcept {
   id: string;
   title: string;
-  category: string;
-  badge: "Demostración técnica" | "Prototipo de referencia";
+  serviceSlug: string;
+  serviceLabel: string;
+  badge: "Concepto demostrativo" | "Ejemplo ilustrativo";
   problem: string;
-  approach: string;
-  stack: string[];
+  implementation: string;
+  beneficiaries: string;
+  capabilities: string[];
   icon: ServiceIconKey;
+  /** Campos opcionales reservados para futuros proyectos reales con clientes */
+  imageUrl?: string;
+  clientOutcome?: string;
 }
 
 export interface WorkPillar {
@@ -62,6 +72,17 @@ export interface HomeContent {
     title: string;
     paragraphs: string[];
     pillars: WorkPillar[];
+  };
+  solutionsSection: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    transparencyNote: string;
+  };
+  contactSection: {
+    eyebrow: string;
+    title: string;
+    description: string;
   };
 }
 

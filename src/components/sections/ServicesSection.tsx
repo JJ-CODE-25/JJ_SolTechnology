@@ -59,7 +59,7 @@ export function ServicesSection() {
                   {service.title}
                 </h3>
 
-                <p className="mt-1 text-xs font-semibold text-brand-electric">
+                <p className="mt-1 text-xs font-semibold text-brand-electric-text">
                   {service.idealFor}
                 </p>
 
@@ -83,7 +83,7 @@ export function ServicesSection() {
               <div className="mt-6 border-t border-slate-100 pt-4">
                 <Link
                   href={`/cotizar?servicio=${service.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-electric transition-colors hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-electric"
+                  className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-brand-electric-text transition-colors hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-electric"
                 >
                   <span>Cotizar este servicio</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

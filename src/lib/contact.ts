@@ -30,6 +30,25 @@ export function buildMailtoUrl(subject?: string, body?: string): string {
 }
 
 /**
+ * Construye la URL de redacción directa en Gmail en el navegador,
+ * precargando destinatario, asunto y cuerpo del mensaje.
+ */
+export function buildGmailComposeUrl(subject?: string, body?: string): string {
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: SITE_CONFIG.contact.email,
+  });
+  if (subject) {
+    params.set("su", subject);
+  }
+  if (body) {
+    params.set("body", body);
+  }
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+/**
  * Formatea los datos de una solicitud de cotización en un mensaje claro y legible.
  */
 export function formatQuoteMessage(payload: QuoteFormPayload): string {

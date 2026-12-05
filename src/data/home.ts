@@ -57,4 +57,18 @@ export const HOME_CONTENT: HomeContent = {
       },
     ],
   },
+  solutionsSection: {
+    eyebrow: "Soluciones que puedo desarrollar",
+    title: "Lo que podemos construir juntos según tu necesidad",
+    description:
+      "Ejemplos ilustrativos de soluciones técnicas alineadas con nuestros seis servicios. Muestra capacidades reales de diseño e implementación sin representar trabajos previos con clientes.",
+    transparencyNote:
+      "Conceptos demostrativos de referencia: JJ SolTechnology es un emprendimiento en etapa inicial; estas propuestas ilustran cómo abordamos problemas comunes y pueden adaptarse a tu operación.",
+  },
+  contactSection: {
+    eyebrow: "Contacto directo",
+    title: "Conversemos sobre tu necesidad tecnológica",
+    description:
+      "Escríbenos por el canal que te resulte más cómodo o completa una solicitud de cotización detallada. Atendemos presencialmente en Pereira, Santa Rosa de Cabal y Dosquebradas, y de forma remota.",
+  },
 };

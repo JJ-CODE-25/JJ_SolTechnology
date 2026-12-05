@@ -45,7 +45,7 @@ export function AboutSection() {
                 <p className="text-base font-bold text-brand-navy">
                   {SITE_CONFIG.owner.name}
                 </p>
-                <p className="text-sm font-medium text-brand-electric">
+                <p className="text-sm font-medium text-brand-electric-text">
                   {SITE_CONFIG.owner.title} · {SITE_CONFIG.brand.name}
                 </p>
               </div>
@@ -86,7 +86,7 @@ export function AboutSection() {
         </div>
 
         <div className="lg:col-span-6">
-          <p className="text-xs font-semibold tracking-wider text-brand-electric uppercase">
+          <p className="text-xs font-semibold tracking-wider text-brand-electric-text uppercase">
             Principios de trabajo
           </p>
           <div className="mt-4 grid gap-5 sm:grid-cols-2">

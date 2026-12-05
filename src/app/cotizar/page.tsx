@@ -1,40 +1,136 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FileText, MapPin, MessageCircle } from "lucide-react";
+import { QuoteForm } from "@/components/forms/QuoteForm";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { SITE_CONFIG } from "@/data/site";
+import { buildWhatsAppUrl } from "@/lib/contact";
+
+const quoteTitle = "Solicitar cotización";
+const quoteDescription =
+  "Solicita una cotización de soporte técnico, redes, software a medida, automatización, seguridad o consultoría con JJ SolTechnology en Pereira, Dosquebradas, Santa Rosa de Cabal o de forma remota.";
 
 export const metadata: Metadata = {
-  title: "Solicitar cotización",
-  description:
-    "Solicita una cotización de servicios tecnológicos con JJ SolTechnology en Pereira, Dosquebradas, Santa Rosa de Cabal o de forma remota.",
+  title: quoteTitle,
+  description: quoteDescription,
+  alternates: {
+    canonical: "/cotizar",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    url: "/cotizar",
+    siteName: SITE_CONFIG.brand.name,
+    title: `${quoteTitle} | ${SITE_CONFIG.brand.name}`,
+    description: quoteDescription,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_CONFIG.brand.name} — ${SITE_CONFIG.brand.slogan}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${quoteTitle} | ${SITE_CONFIG.brand.name}`,
+    description: quoteDescription,
+    images: ["/opengraph-image"],
+  },
 };
 
-export default function CotizarPage() {
+function QuoteFormFallback() {
   return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <Card variant="accent" className="p-8 sm:p-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-navy/10 px-3.5 py-1 text-xs font-semibold text-brand-navy">
-            <FileText className="h-4 w-4 text-brand-electric" aria-hidden="true" />
-            <span>Ruta independiente /cotizar</span>
+    <Card variant="accent" className="p-8">
+      <p className="text-sm text-ink-muted">Cargando formulario de cotización...</p>
+    </Card>
+  );
+}
+
+export default function CotizarPage() {
+  const quickWhatsappUrl = buildWhatsAppUrl(
+    "Hola John Jairo, me gustaría solicitar una cotización rápida."
+  );
+
+  return (
+    <section className="bg-surface py-12 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mb-8">
+          <Button href="/" variant="outline" size="sm">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Volver al inicio</span>
+          </Button>
+        </div>
+
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-6 lg:col-span-5">
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-electric/10 px-3.5 py-1 text-xs font-semibold text-brand-navy uppercase">
+              <FileText className="h-4 w-4 text-brand-electric" aria-hidden="true" />
+              <span>Solicitud de cotización</span>
+            </div>
+
+            <h1 className="text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
+              Cuéntanos qué necesita tu proyecto o equipo
+            </h1>
+
+            <p className="text-base leading-relaxed text-ink-muted">
+              Completa el formulario para organizar los detalles de tu requerimiento. Recibirás una respuesta clara sobre el alcance, tiempos estimados y opciones de solución.
+            </p>
+
+            <Card className="space-y-4">
+              <h2 className="text-base font-bold text-brand-navy">
+                Atención directa con Ingeniería de Sistemas
+              </h2>
+
+              <ul className="space-y-2.5 text-sm text-ink-muted">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan"
+                    aria-hidden="true"
+                  />
+                  <span>Sin formularios largos ni intermediarios.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan"
+                    aria-hidden="true"
+                  />
+                  <span>Diagnóstico honesto ajustado a tu presupuesto.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-electric"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    Presencial en {SITE_CONFIG.coverage.cities.join(", ")} y soporte remoto.
+                  </span>
+                </li>
+              </ul>
+
+              <div className="border-t border-slate-100 pt-4">
+                <Button
+                  href={quickWhatsappUrl}
+                  variant="outline"
+                  size="sm"
+                  className="w-full"
+                  external
+                >
+                  <MessageCircle className="h-4 w-4 text-brand-electric" aria-hidden="true" />
+                  <span>¿Prefieres escribir directo? WhatsApp {SITE_CONFIG.contact.whatsappDisplay}</span>
+                </Button>
+              </div>
+            </Card>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
-            Solicitud de cotización
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-ink-muted">
-            El Navbar y el Footer ya envuelven esta ruta de forma consistente. En
-            la Etapa 4 integraremos aquí el formulario completo conectado con
-            WhatsApp y correo electrónico.
-          </p>
-
-          <div className="mt-8">
-            <Button href="/" variant="outline" size="md">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Volver al inicio</span>
-            </Button>
+          <div className="lg:col-span-7">
+            <Suspense fallback={<QuoteFormFallback />}>
+              <QuoteForm />
+            </Suspense>
           </div>
-        </Card>
+        </div>
       </div>
     </section>
   );
