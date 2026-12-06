@@ -1,5 +1,6 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,6 +30,39 @@ export function Navbar() {
 
   const isQuotePage = pathname === "/cotizar";
 
+  function handleSectionLinkClick(
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) {
+    setIsOpen(false);
+
+    if (pathname !== "/" || !href.startsWith("/#")) {
+      return;
+    }
+
+    const targetId = href.slice(2);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+    if (targetId === "inicio") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior });
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      return;
+    }
+
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      event.preventDefault();
+      targetElement.scrollIntoView({ behavior, block: "start" });
+      window.history.replaceState(null, "", href);
+    }
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-canvas/85 text-white backdrop-blur-md">
       <a
@@ -42,7 +76,7 @@ export function Navbar() {
         <Link
           href="/"
           aria-label={`${SITE_CONFIG.brand.name} — Ir al inicio`}
-          onClick={() => setIsOpen(false)}
+          onClick={(event) => handleSectionLinkClick(event, "/#inicio")}
           className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-light"
         >
           <BrandLogo surface="dark" showText priority size="md" />
@@ -56,6 +90,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={(event) => handleSectionLinkClick(event, item.href)}
               className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-brand-cyan-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-light"
             >
               {item.label}
@@ -104,7 +139,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setIsOpen(false)}
+                onClick={(event) => handleSectionLinkClick(event, item.href)}
                 className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-brand-cyan-light"
               >
                 {item.label}

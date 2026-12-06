@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 interface ScrollRevealProps {
@@ -10,8 +10,9 @@ interface ScrollRevealProps {
 }
 
 /**
- * Contenedor ligero de animación al hacer scroll mediante IntersectionObserver.
- * Respeta automáticamente prefers-reduced-motion y no depende de librerías externas.
+ * Mejora progresiva de aparición al hacer scroll mediante IntersectionObserver.
+ * Renderiza visible en SSR y sobre el pliegue inicial para no ocultar contenido
+ * ni retrasar la carga; únicamente anima elementos por debajo de la vista actual.
  */
 export function ScrollReveal({
   children,
@@ -19,7 +20,6 @@ export function ScrollReveal({
   delayMs = 0,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
@@ -27,23 +27,36 @@ export function ScrollReveal({
       return;
     }
 
-    if (typeof IntersectionObserver === "undefined") {
-      const frame = window.requestAnimationFrame(() => setIsVisible(true));
-      return () => window.cancelAnimationFrame(frame);
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      return;
     }
+
+    // No ocultar elementos ya visibles o cercanos al pliegue inicial
+    const rect = element.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.96) {
+      return;
+    }
+
+    element.classList.add("opacity-0", "translate-y-4");
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setIsVisible(true);
+            window.requestAnimationFrame(() => {
+              element.classList.remove("opacity-0", "translate-y-4");
+            });
             observer.unobserve(entry.target);
           }
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -32px 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px 24px 0px",
       }
     );
 
@@ -55,9 +68,7 @@ export function ScrollReveal({
     <div
       ref={ref}
       style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-      } ${className}`.trim()}
+      className={`transition-[opacity,transform] duration-500 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${className}`.trim()}
     >
       {children}
     </div>

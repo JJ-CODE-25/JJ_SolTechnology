@@ -9,7 +9,7 @@ interface CardProps {
 
 const CARD_VARIANTS: Record<NonNullable<CardProps["variant"]>, string> = {
   default:
-    "border border-slate-200 bg-surface-card text-ink shadow-xs hover:border-brand-electric/40 hover:shadow-md",
+    "border border-slate-200/90 bg-surface-card text-ink shadow-xs hover:-translate-y-1 hover:border-brand-electric/45 hover:shadow-[0_16px_32px_-14px_rgba(16,43,80,0.18)] motion-reduce:hover:translate-y-0",
   accent:
     "border border-brand-electric/30 bg-surface-card text-ink shadow-sm ring-1 ring-brand-electric/10",
   dark:
@@ -21,7 +21,7 @@ const CARD_VARIANTS: Record<NonNullable<CardProps["variant"]>, string> = {
 };
 
 const INTERACTIVE_CLASSES =
-  "hover:-translate-y-1 hover:border-brand-cyan-light/45 hover:shadow-[0_0_30px_-8px_rgba(34,211,238,0.28)] motion-reduce:hover:translate-y-0";
+  "hover:-translate-y-1.5 hover:border-brand-electric/50 hover:shadow-[0_18px_36px_-14px_rgba(16,43,80,0.22)] motion-reduce:hover:translate-y-0";
 
 /**
  * Contenedor visual reutilizable para tarjetas claras y paneles dark-glass.

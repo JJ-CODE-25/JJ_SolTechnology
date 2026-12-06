@@ -379,11 +379,17 @@ export function QuoteForm() {
                 ? "Se abrirá el enlace universal de WhatsApp (app o WhatsApp Web) con tu solicitud precargada para que revises y confirmes el envío."
                 : "Se abrirá Gmail en tu navegador con el destinatario, asunto y mensaje preparados para que revises y confirmes el envío."}
             </p>
-            <Button type="submit" variant="primary" size="lg" className="shrink-0">
+            <Button type="submit" variant="primary" size="lg" className="group shrink-0">
               {isWhatsApp ? (
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <MessageCircle
+                  className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
               ) : (
-                <Mail className="h-4 w-4" aria-hidden="true" />
+                <Mail
+                  className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
               )}
               <span>
                 {isWhatsApp
