@@ -18,7 +18,11 @@ export function Footer() {
   );
 
   return (
-    <footer className="border-t-2 border-brand-cyan/40 bg-brand-navy text-white">
+    <footer className="relative border-t border-white/10 bg-canvas text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan-light/60 to-transparent"
+      />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">

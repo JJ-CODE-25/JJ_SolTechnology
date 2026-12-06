@@ -9,8 +9,8 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 
 /**
- * Barra de navegación principal responsive con soporte híbrido entre
- * secciones de portada (/#...) y rutas independientes (/cotizar).
+ * Barra de navegación principal responsive con estética oscura translúcida
+ * y soporte híbrido entre secciones de portada (/#...) y rutas (/cotizar).
  */
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,10 +30,10 @@ export function Navbar() {
   const isQuotePage = pathname === "/cotizar";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-canvas/85 text-white backdrop-blur-md">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-4 focus:z-50 focus:rounded-md focus:bg-brand-electric focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Saltar al contenido principal
       </a>
@@ -43,9 +43,9 @@ export function Navbar() {
           href="/"
           aria-label={`${SITE_CONFIG.brand.name} — Ir al inicio`}
           onClick={() => setIsOpen(false)}
-          className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-electric"
+          className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-cyan-light"
         >
-          <BrandLogo surface="light" showText priority size="md" />
+          <BrandLogo surface="dark" showText priority size="md" />
         </Link>
 
         <nav
@@ -56,7 +56,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-brand-navy/5 hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-electric"
+              className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-brand-cyan-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-light"
             >
               {item.label}
             </Link>
@@ -67,7 +67,7 @@ export function Navbar() {
           <div className="hidden md:flex">
             <Button
               href="/cotizar"
-              variant={isQuotePage ? "secondary" : "primary"}
+              variant={isQuotePage ? "outlineLight" : "primary"}
               size="sm"
               className="whitespace-nowrap"
               aria-current={isQuotePage ? "page" : undefined}
@@ -83,7 +83,7 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             aria-label={isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-brand-navy transition-colors hover:border-brand-electric hover:text-brand-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-electric lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition-colors hover:border-brand-cyan-light hover:text-brand-cyan-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-cyan-light lg:hidden"
           >
             {isOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function Navbar() {
       {isOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-slate-200 bg-white px-4 pt-3 pb-5 shadow-md lg:hidden"
+          className="border-t border-white/10 bg-canvas-alt/95 px-4 pt-3 pb-5 shadow-xl backdrop-blur-md lg:hidden"
         >
           <nav aria-label="Navegación móvil" className="flex flex-col gap-1">
             {SITE_CONFIG.navigation.map((item) => (
@@ -105,13 +105,13 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-brand-navy transition-colors hover:bg-brand-navy/5 hover:text-brand-electric"
+                className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-brand-cyan-light"
               >
                 {item.label}
               </Link>
             ))}
 
-            <div className="mt-3 border-t border-slate-100 pt-3 md:hidden">
+            <div className="mt-3 border-t border-white/10 pt-3 md:hidden">
               <Button
                 href="/cotizar"
                 variant="primary"

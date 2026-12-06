@@ -29,7 +29,7 @@ export function SectionHeader({
         <span
           className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide uppercase ${
             isDark
-              ? "border border-brand-cyan-light/30 bg-white/5 text-brand-cyan-light"
+              ? "border border-brand-cyan-light/30 bg-brand-electric/10 text-brand-cyan-light shadow-[0_0_18px_-6px_rgba(34,211,238,0.45)]"
               : "bg-brand-electric/10 text-brand-navy"
           }`}
         >

@@ -25,13 +25,13 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-electric text-white shadow-sm hover:bg-brand-electric-hover focus-visible:outline-brand-electric",
+    "bg-brand-electric text-white shadow-[0_0_20px_-4px_rgba(22,139,255,0.5)] hover:bg-brand-electric-hover hover:shadow-[0_0_26px_-2px_rgba(34,211,238,0.55)] focus-visible:outline-brand-cyan-light",
   secondary:
-    "bg-brand-navy text-white shadow-sm hover:bg-brand-navy-dark focus-visible:outline-brand-navy",
+    "bg-brand-navy text-white shadow-sm hover:bg-brand-navy-dark focus-visible:outline-brand-cyan-light",
   outline:
     "border border-brand-navy/20 bg-white text-brand-navy hover:border-brand-electric hover:text-brand-electric focus-visible:outline-brand-electric",
   outlineLight:
-    "border border-brand-cyan-light/40 bg-white/5 text-white hover:border-brand-cyan-light hover:bg-white/10 focus-visible:outline-brand-cyan-light",
+    "border border-brand-cyan-light/35 bg-white/5 text-white backdrop-blur-sm hover:border-brand-cyan-light hover:bg-brand-cyan-light/10 focus-visible:outline-brand-cyan-light",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -41,7 +41,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
 /**
  * Botón reutilizable con soporte unificado para acciones (<button>),

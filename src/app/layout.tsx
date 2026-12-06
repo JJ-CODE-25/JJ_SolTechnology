@@ -70,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-surface text-ink">
+      <body className="flex min-h-full flex-col bg-canvas text-ink">
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}

@@ -33,7 +33,7 @@ export function BrandLogo({
       <span
         className={
           isDark
-            ? "inline-flex shrink-0 items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-sm"
+            ? "inline-flex shrink-0 items-center justify-center rounded-xl border border-brand-cyan-light/30 bg-white px-2 py-1.5 shadow-[0_0_20px_-6px_rgba(34,211,238,0.45)]"
             : "inline-flex shrink-0 items-center justify-center"
         }
       >
