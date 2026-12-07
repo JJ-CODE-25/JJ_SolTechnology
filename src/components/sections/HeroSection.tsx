@@ -2,15 +2,11 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Layers,
   MapPin,
   MessageCircle,
-  MonitorCheck,
 } from "lucide-react";
-import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
 import { HOME_CONTENT } from "@/data/home";
-import { SITE_CONFIG } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/contact";
 
 /**
@@ -57,7 +53,7 @@ export function HeroSection() {
           </h1>
 
           <p className="mt-4 text-lg font-semibold text-brand-cyan-light sm:text-xl">
-            {SITE_CONFIG.brand.name} · {SITE_CONFIG.brand.slogan}
+            {HOME_CONTENT.hero.featuredText}
           </p>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
@@ -113,29 +109,13 @@ export function HeroSection() {
           />
 
           <div className="relative sm:px-3 sm:py-4">
-            {/* Insignia flotante superior derecha en pantallas >= sm */}
-            <div
-              aria-hidden="true"
-              className="animate-float-delayed pointer-events-none absolute -top-2 right-0 z-10 hidden items-center gap-2 rounded-xl border border-brand-cyan-light/35 bg-panel/95 px-3.5 py-2 text-xs font-semibold text-white shadow-[0_10px_24px_-8px_rgba(6,182,212,0.45)] backdrop-blur-md sm:inline-flex"
-            >
-              <Layers className="h-3.5 w-3.5 text-brand-cyan-light" />
-              <span>6 áreas de servicio</span>
-            </div>
-
             <div className="animate-float-slow relative rounded-2xl border border-brand-cyan-light/30 bg-brand-navy-dark/85 p-6 shadow-[0_24px_50px_-15px_rgba(6,182,212,0.22)] backdrop-blur-md transition-colors duration-300 hover:border-brand-cyan-light/55 hover:[animation-play-state:paused] sm:p-8">
-              <BrandLogo surface="dark" showText showSlogan size="lg" priority />
-
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="text-sm font-semibold text-white">
-                  {SITE_CONFIG.owner.name}
-                </p>
-                <p className="text-xs font-medium text-brand-cyan-light">
-                  {SITE_CONFIG.owner.title}
-                </p>
-              </div>
+              <h2 className="text-lg font-semibold text-white">
+                {HOME_CONTENT.hero.cardTitle}
+              </h2>
 
               <ul className="mt-5 space-y-3 text-sm text-slate-200">
-                {HOME_CONTENT.hero.highlights.map((item) => (
+                {HOME_CONTENT.hero.services.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan-light"
@@ -145,30 +125,6 @@ export function HeroSection() {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                {SITE_CONFIG.coverage.modalities.map((modality) => (
-                  <span
-                    key={modality}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-electric/35 bg-brand-electric/15 px-3 py-1 text-xs font-medium text-white"
-                  >
-                    <MonitorCheck
-                      className="h-3.5 w-3.5 text-brand-cyan-light"
-                      aria-hidden="true"
-                    />
-                    <span>Atención {modality.toLowerCase()}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Insignia flotante inferior izquierda en pantallas >= sm */}
-            <div
-              aria-hidden="true"
-              className="animate-float-slow pointer-events-none absolute -bottom-2 left-0 z-10 hidden items-center gap-2 rounded-xl border border-brand-electric/40 bg-panel-elevated/95 px-3.5 py-2 text-xs font-semibold text-brand-cyan-light shadow-[0_10px_24px_-8px_rgba(22,139,255,0.45)] backdrop-blur-md sm:inline-flex"
-            >
-              <MonitorCheck className="h-3.5 w-3.5" />
-              <span>Ingeniería presencial y remota</span>
             </div>
           </div>
         </div>

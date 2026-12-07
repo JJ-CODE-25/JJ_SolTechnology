@@ -55,8 +55,10 @@ export interface HomeContent {
   hero: {
     badge: string;
     headline: string;
+    featuredText: string;
     subheadline: string;
-    highlights: string[];
+    cardTitle: string;
+    services: string[];
     primaryCtaLabel: string;
     secondaryCtaLabel: string;
   };

@@ -3,13 +3,17 @@ import type { HomeContent } from "@/types";
 export const HOME_CONTENT: HomeContent = {
   hero: {
     badge: "Pereira · Santa Rosa de Cabal · Dosquebradas",
-    headline: "Soluciones tecnológicas claras y confiables para hacer crecer tu negocio",
+    headline: "Soluciones tecnológicas para tu negocio y tus necesidades.",
+    featuredText:
+      "Soporte técnico, redes y desarrollo de soluciones digitales.",
     subheadline:
-      "Acompañamiento profesional en Ingeniería de Sistemas para soporte técnico, redes, desarrollo de software a medida, automatización y seguridad informática, con atención presencial y remota.",
-    highlights: [
-      "Atención presencial en el área metropolitana y soporte remoto",
-      "Diagnóstico honesto, lenguaje claro y soluciones a la medida",
-      "Enfoque preventivo en estabilidad, respaldo y rendimiento",
+      "Realizo mantenimiento y soporte de equipos, configuración de redes, desarrollo de software a medida y automatización de procesos para optimizar el trabajo de hogares y negocios.",
+    cardTitle: "Servicios tecnológicos",
+    services: [
+      "Soporte técnico y mantenimiento.",
+      "Redes y conectividad.",
+      "Desarrollo de software.",
+      "Automatización de procesos.",
     ],
     primaryCtaLabel: "Solicitar cotización",
     secondaryCtaLabel: "Hablar por WhatsApp",
