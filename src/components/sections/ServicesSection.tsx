@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { HOME_CONTENT } from "@/data/home";
 import { SERVICES } from "@/data/services";
 import { buildWhatsAppUrl } from "@/lib/contact";
 
 /**
- * Catálogo interactivo de los seis servicios tecnológicos de JJ SolTechnology,
+ * Catálogo interactivo de los cuatro servicios tecnológicos de JJ SolTechnology,
  * alimentado desde src/data/services.ts con aparición progresiva al hacer scroll.
  */
 export function ServicesSection() {
@@ -22,7 +22,7 @@ export function ServicesSection() {
     <section
       id="servicios"
       aria-labelledby="servicios-heading"
-      className="relative scroll-mt-20 overflow-hidden bg-surface py-16 sm:py-24"
+      className="relative scroll-mt-[68px] overflow-hidden bg-surface pt-8 pb-16 sm:pt-12 sm:pb-24"
     >
       {/* Profundidad ambiental muy sutil sobre superficie clara */}
       <div
@@ -34,17 +34,16 @@ export function ServicesSection() {
         <ScrollReveal>
           <SectionHeader
             headingId="servicios-heading"
-            eyebrow={HOME_CONTENT.servicesSection.eyebrow}
             title={HOME_CONTENT.servicesSection.title}
             description={HOME_CONTENT.servicesSection.description}
           />
         </ScrollReveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {SERVICES.map((service, index) => (
             <ScrollReveal
               key={service.id}
-              delayMs={(index % 3) * 75}
+              delayMs={(index % 2) * 75}
               className="h-full"
             >
               <Card
@@ -58,46 +57,26 @@ export function ServicesSection() {
                 />
 
                 <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-electric/10 text-brand-electric transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-electric group-hover:text-white group-hover:shadow-[0_8px_20px_-6px_rgba(22,139,255,0.55)]">
-                      <ServiceIcon icon={service.icon} className="h-6 w-6" />
+                  <div className="grid grid-cols-[100px_minmax(0,1fr)] gap-x-3 gap-y-3 lg:grid-cols-[170px_minmax(0,1fr)] lg:gap-x-4 lg:gap-y-0">
+                    <div className="relative row-span-1 h-[84px] w-[100px] overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs lg:row-span-2 lg:h-[135px] lg:w-[170px]">
+                      <Image
+                        src={service.imageSrc}
+                        alt={service.imageAlt}
+                        fill
+                        sizes="(min-width: 1024px) 208px, 128px"
+                        quality={90}
+                        className="object-cover object-center"
+                      />
                     </div>
 
-                    <div className="flex flex-wrap justify-end gap-1.5">
-                      {service.modalities.map((modality) => (
-                        <span
-                          key={modality}
-                          className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-brand-navy transition-colors duration-200 group-hover:bg-brand-electric/10"
-                        >
-                          {modality}
-                        </span>
-                      ))}
-                    </div>
+                    <h3 className="min-w-0 text-lg leading-snug font-bold tracking-tight text-brand-navy sm:text-xl">
+                      {service.title}
+                    </h3>
+
+                    <p className="col-span-2 text-sm leading-relaxed text-ink-muted lg:col-span-1 lg:col-start-2 lg:row-start-2 lg:mt-3">
+                      {service.summary}
+                    </p>
                   </div>
-
-                  <h3 className="mt-5 text-xl font-bold tracking-tight text-brand-navy">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-1 text-xs font-semibold text-brand-electric-text">
-                    {service.idealFor}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    {service.summary}
-                  </p>
-
-                  <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-ink">
-                    {service.highlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan transition-transform duration-200 group-hover:scale-110"
-                          aria-hidden="true"
-                        />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
                 <div className="mt-6 border-t border-slate-100 pt-4">

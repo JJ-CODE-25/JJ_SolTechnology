@@ -1,118 +1,44 @@
-import type { SolutionConcept } from "@/types";
+import type { SolutionCase } from "@/types";
 
-export const SOLUTION_CONCEPTS: SolutionConcept[] = [
+export const SOLUTION_CASES: SolutionCase[] = [
   {
-    id: "solucion-soporte-preventivo",
-    title: "Esquema de mantenimiento preventivo y control de equipos",
+    id: "computador-lento-o-se-calienta",
+    title: "¿Tu computador se calienta o cada vez funciona más lento?",
+    description:
+      "La acumulación de polvo puede afectar la refrigeración y provocar fallas. Un mantenimiento preventivo, junto con la optimización del sistema y la limpieza de archivos innecesarios, ayuda a mejorar el rendimiento y prolongar la vida útil del equipo.",
     serviceSlug: "soporte-tecnico-y-mantenimiento",
-    serviceLabel: "Soporte técnico y mantenimiento",
-    badge: "Ejemplo ilustrativo",
-    problem:
-      "Equipos de trabajo que se vuelven lentos, se recalientan o presentan fallas inesperadas justo en momentos críticos de atención o cierre.",
-    implementation:
-      "Se puede implementar un plan periódico de limpieza física y lógica, actualización controlada del sistema, verificación de almacenamiento y registro básico de estado por equipo.",
-    beneficiaries:
-      "Oficinas pequeñas, consultorios, comercios y profesionales independientes que dependen de sus computadores a diario.",
-    capabilities: [
-      "Mantenimiento preventivo",
-      "Optimización de sistema",
-      "Historial técnico",
-    ],
-    icon: "wrench",
+    imageSrc: "/images/soluciones/mantenimiento.png",
+    imageAlt: "Mantenimiento de equipos",
+    imageSizes: "(min-width: 1024px) 160px, 128px",
   },
   {
-    id: "solucion-red-estable",
-    title: "Red de oficina ordenada con cobertura Wi-Fi segmentada",
+    id: "wifi-sin-cobertura",
+    title: "¿El Wi-Fi no llega bien a todos los espacios?",
+    description:
+      "Conexiones inestables, zonas sin cobertura o dispositivos que pierden conexión pueden dificultar el trabajo y las actividades diarias. Una red bien configurada puede mejorar la conectividad.",
     serviceSlug: "redes-e-infraestructura",
-    serviceLabel: "Redes e infraestructura",
-    badge: "Concepto demostrativo",
-    problem:
-      "Cortes frecuentes de internet, zonas sin señal inalámbrica y mezcla de equipos administrativos con teléfonos de visitantes en la misma red.",
-    implementation:
-      "Se puede diseñar la distribución de routers o puntos de acceso, organizar el cableado básico y separar la red interna de trabajo de la red para invitados.",
-    beneficiaries:
-      "Locales comerciales, oficinas administrativas y espacios de trabajo compartido en Pereira, Dosquebradas y Santa Rosa de Cabal.",
-    capabilities: [
-      "Cobertura Wi-Fi estable",
-      "Segmentación de red",
-      "Diagnóstico de conectividad",
-    ],
-    icon: "network",
+    imageSrc: "/images/soluciones/redes.jpeg",
+    imageAlt: "Redes y conectividad Wi-Fi",
+    imageSizes: "(min-width: 1024px) 160px, 128px",
   },
   {
-    id: "solucion-web-empresarial",
-    title: "Plataforma web corporativa o herramienta de gestión a medida",
+    id: "informacion-en-lugares-dispersos",
+    title: "¿Todavía gestionas tu negocio con cuadernos y archivos dispersos?",
+    description:
+      "Registrar clientes, citas, pedidos o información en diferentes lugares puede dificultar el control. Una aplicación web adaptada a tu operación puede centralizar esa información.",
     serviceSlug: "desarrollo-de-software-a-medida",
-    serviceLabel: "Desarrollo de software a medida",
-    badge: "Concepto demostrativo",
-    problem:
-      "Negocios que dependen únicamente de mensajes dispersos para mostrar lo que hacen o llevan el control operativo en archivos desordenados.",
-    implementation:
-      "Se puede construir un sitio web rápido, adaptable a celulares y optimizado para buscadores, o una aplicación web interna enfocada en el flujo exacto del negocio.",
-    beneficiaries:
-      "Emprendimientos en crecimiento, pymes de servicios y profesionales que buscan presencia digital seria y herramientas propias.",
-    capabilities: [
-      "Diseño mobile-first",
-      "Arquitectura modular",
-      "SEO técnico base",
-    ],
-    icon: "code",
+    imageSrc: "/images/soluciones/desarrollo.jpeg",
+    imageAlt: "Desarrollo de aplicaciones",
+    imageSizes: "(min-width: 1024px) 160px, 128px",
   },
   {
-    id: "solucion-flujo-automatizado",
-    title: "Flujo automatizado de solicitudes, formularios y reportes",
+    id: "tareas-repetitivas",
+    title: "¿Pierdes demasiado tiempo haciendo las mismas tareas?",
+    description:
+      "Copiar información, elaborar reportes o repetir registros manualmente consume tiempo y aumenta la posibilidad de errores. Es posible automatizar parte de esas actividades.",
     serviceSlug: "automatizacion-de-procesos",
-    serviceLabel: "Automatización de procesos",
-    badge: "Ejemplo ilustrativo",
-    problem:
-      "Tiempo perdido transcribiendo manualmente información desde chats o formularios hacia hojas de cálculo, correos o reportes repetitivos.",
-    implementation:
-      "Se puede integrar la captura estructurada de datos con validación previa, generación automática de resúmenes y envío ordenado al canal de seguimiento elegido.",
-    beneficiaries:
-      "Equipos administrativos, negocios de servicios y comercios con tareas operativas repetitivas.",
-    capabilities: [
-      "Integración digital",
-      "Menos errores manuales",
-      "Ahorro de tiempo",
-    ],
-    icon: "workflow",
-  },
-  {
-    id: "solucion-respaldo-seguridad",
-    title: "Sistema de copias de respaldo programadas e higiene digital",
-    serviceSlug: "seguridad-informatica-y-respaldos",
-    serviceLabel: "Seguridad informática y copias de respaldo",
-    badge: "Ejemplo ilustrativo",
-    problem:
-      "Información contable, documentos de clientes y archivos clave guardados en un solo computador sin respaldo externo ante daños o pérdida.",
-    implementation:
-      "Se puede configurar un esquema de respaldo automático (local y en nube), buenas prácticas de acceso y contraseñas, y verificación periódica de recuperación.",
-    beneficiaries:
-      "Pymes, despachos profesionales y negocios que necesitan proteger la continuidad de su información.",
-    capabilities: [
-      "Respaldo local y nube",
-      "Protección preventiva",
-      "Continuidad operativa",
-    ],
-    icon: "shield",
-  },
-  {
-    id: "solucion-ruta-tecnologica",
-    title: "Diagnóstico y hoja de ruta antes de invertir en tecnología",
-    serviceSlug: "asesoria-y-consultoria-tecnologica",
-    serviceLabel: "Asesoría y consultoría tecnológica",
-    badge: "Concepto demostrativo",
-    problem:
-      "Incertidumbre al comprar equipos, contratar software o renovar infraestructura sin saber qué necesita realmente el negocio en su etapa actual.",
-    implementation:
-      "Se puede realizar un levantamiento práctico de requerimientos, evaluar opciones compatibles con el presupuesto y definir prioridades paso a paso.",
-    beneficiaries:
-      "Emprendedores que están iniciando operaciones o negocios que planean modernizarse con criterio técnico.",
-    capabilities: [
-      "Evaluación objetiva",
-      "Plan por etapas",
-      "Optimización de inversión",
-    ],
-    icon: "compass",
+    imageSrc: "/images/soluciones/automatizacion.jpeg",
+    imageAlt: "Automatización de tareas",
+    imageSizes: "(min-width: 1024px) 120px, 100px",
   },
 ];

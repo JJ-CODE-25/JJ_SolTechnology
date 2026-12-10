@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 const LAST_UPDATED = "2026-11-30";
 
 export default function sitemap(): MetadataRoute.Sitemap {

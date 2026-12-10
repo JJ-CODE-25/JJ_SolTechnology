@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
   },
   turbopack: {
     rules: {

@@ -20,59 +20,52 @@ export const HOME_CONTENT: HomeContent = {
   },
   servicesSection: {
     eyebrow: "Servicios tecnológicos",
-    title: "Seis áreas diseñadas para resolver necesidades reales",
+    title: "Cuatro servicios para tus necesidades tecnológicas",
     description:
-      "Cada servicio se adapta a la etapa actual de tu emprendimiento, oficina o proyecto personal, priorizando estabilidad, orden técnico y resultados medibles.",
+      "Atención tecnológica para personas, negocios y empresas, con servicios ajustados a sus necesidades.",
     ctaText: "¿No estás seguro de cuál servicio necesitas? Cuéntanos tu situación y te orientamos sin compromiso.",
     ctaButtonLabel: "Consultar mi caso",
   },
   about: {
     eyebrow: "Sobre mí",
-    title: "Ingeniería cercana, ética y orientada a soluciones prácticas",
+    title: "Tecnología a tu alcance, cuando la necesitas.",
     paragraphs: [
-      "Soy John Jairo Garzón Betancourt, Ingeniero de Sistemas y fundador de JJ SolTechnology. Creo firmemente en la tecnología como una herramienta para simplificar el trabajo diario, proteger la información y abrir nuevas oportunidades para personas y negocios.",
-      "Mi enfoque parte de escuchar primero cómo opera tu equipo o emprendimiento antes de recomendar cualquier herramienta. Ya sea ajustando una red de oficina, automatizando tareas repetitivas o construyendo software a medida, busco soluciones limpias, comprensibles y sostenibles.",
-      "Ofrezco atención presencial en Pereira, Santa Rosa de Cabal y Dosquebradas, además de acompañamiento remoto ágil para resolver requerimientos sin barreras de distancia.",
+      "Soy John Jairo Garzón Betancourt, Ingeniero de Sistemas y fundador de JJ SolTechnology.",
+      "Creo que todas las personas y negocios deberían poder acceder a soluciones tecnológicas sin necesidad de contar con un departamento de sistemas propio.",
+      "Por eso nace JJ SolTechnology: para ofrecer acompañamiento tecnológico flexible, con atención presencial y remota, desde soporte técnico hasta desarrollo de aplicaciones a la medida de cada necesidad.",
     ],
+    highlight:
+      "La tecnología no debería ser complicada ni requerir grandes inversiones para estar al alcance de todos.",
     pillars: [
       {
-        title: "Comunicación transparente",
+        title: "Transparencia y confianza",
         description:
-          "Explico cada diagnóstico, alternativa y alcance en un lenguaje directo, sin tecnicismos innecesarios ni promesas irreales.",
-        icon: "compass",
-      },
-      {
-        title: "Criterio de ingeniería",
-        description:
-          "Cada implementación sigue buenas prácticas de orden, documentación y mantenibilidad para que siga funcionando bien con el tiempo.",
-        icon: "code",
-      },
-      {
-        title: "Prevención y respaldo",
-        description:
-          "Priorizamos proteger tus datos y continuidad operativa mediante mantenimiento oportuno y copias de seguridad confiables.",
+          "Explicamos cada solución, sus alternativas y alcances con claridad.",
         icon: "shield",
       },
       {
-        title: "Cobertura flexible",
+        title: "Compromiso con cada cliente",
         description:
-          "Visita técnica presencial en la región o soporte remoto rápido según el tipo de requerimiento y urgencia.",
+          "Trabajamos con responsabilidad, buscando responder a las necesidades reales.",
         icon: "network",
+      },
+      {
+        title: "Soluciones prácticas y eficientes",
+        description:
+          "Aplicamos la tecnología para resolver problemas y facilitar tareas.",
+        icon: "workflow",
       },
     ],
   },
   solutionsSection: {
-    eyebrow: "Soluciones que puedo desarrollar",
-    title: "Lo que podemos construir juntos según tu necesidad",
+    title: "Soluciones para necesidades reales",
     description:
-      "Ejemplos ilustrativos de soluciones técnicas alineadas con nuestros seis servicios. Muestra capacidades reales de diseño e implementación sin representar trabajos previos con clientes.",
-    transparencyNote:
-      "Conceptos demostrativos de referencia: JJ SolTechnology es un emprendimiento en etapa inicial; estas propuestas ilustran cómo abordamos problemas comunes y pueden adaptarse a tu operación.",
+      "A veces, pequeños cambios tecnológicos pueden hacer una gran diferencia. Identifica situaciones que pueden estar afectando tu trabajo o tus actividades diarias y descubre cómo podemos ayudarte.",
   },
   contactSection: {
     eyebrow: "Contacto directo",
     title: "Conversemos sobre tu necesidad tecnológica",
     description:
-      "Escríbenos por el canal que te resulte más cómodo o completa una solicitud de cotización detallada. Atendemos presencialmente en Pereira, Santa Rosa de Cabal y Dosquebradas, y de forma remota.",
+      "Cuéntanos qué necesitas. Puedes contactarnos por WhatsApp, correo electrónico o Instagram, o solicitar una cotización desde nuestro formulario. Atendemos en Pereira, Dosquebradas y Santa Rosa de Cabal, además de ofrecer atención remota.",
   },
 };

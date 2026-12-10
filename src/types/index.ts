@@ -17,32 +17,19 @@ export interface ServiceItem {
   id: string;
   slug: string;
   title: string;
-  idealFor: string;
   summary: string;
-  highlights: string[];
-  modalities: AttendanceModality[];
-  icon: ServiceIconKey;
+  imageSrc: string;
+  imageAlt: string;
 }
 
-/**
- * Concepto demostrativo de solución.
- * Preparado con campos opcionales para incorporar proyectos reales,
- * capturas, resultados y testimonios en futuras etapas.
- */
-export interface SolutionConcept {
+export interface SolutionCase {
   id: string;
   title: string;
+  description: string;
   serviceSlug: string;
-  serviceLabel: string;
-  badge: "Concepto demostrativo" | "Ejemplo ilustrativo";
-  problem: string;
-  implementation: string;
-  beneficiaries: string;
-  capabilities: string[];
-  icon: ServiceIconKey;
-  /** Campos opcionales reservados para futuros proyectos reales con clientes */
-  imageUrl?: string;
-  clientOutcome?: string;
+  imageSrc: string;
+  imageAlt: string;
+  imageSizes: string;
 }
 
 export interface WorkPillar {
@@ -73,13 +60,12 @@ export interface HomeContent {
     eyebrow: string;
     title: string;
     paragraphs: string[];
+    highlight: string;
     pillars: WorkPillar[];
   };
   solutionsSection: {
-    eyebrow: string;
     title: string;
     description: string;
-    transparencyNote: string;
   };
   contactSection: {
     eyebrow: string;

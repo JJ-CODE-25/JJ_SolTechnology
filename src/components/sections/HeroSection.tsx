@@ -22,13 +22,121 @@ export function HeroSection() {
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative scroll-mt-20 overflow-hidden bg-gradient-to-b from-canvas via-brand-navy to-brand-navy-dark py-16 text-white sm:py-24"
+      className="relative scroll-mt-[68px] overflow-hidden bg-gradient-to-b from-canvas via-brand-navy to-brand-navy-dark pt-8 pb-16 text-white sm:pt-12 sm:pb-24"
     >
-      {/* Cuadrícula tecnológica y halos luminosos de profundidad */}
-      <div
+      {/* Circuitos luminosos de fondo */}
+      <svg
         aria-hidden="true"
-        className="bg-tech-grid pointer-events-none absolute inset-0 opacity-70"
-      />
+        focusable="false"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-70"
+      >
+        <defs>
+          <path id="hero-circuit-a" d="M0 132H240L290 82H470L520 32H660" />
+          <path
+            id="hero-circuit-b"
+            d="M0 312H280L345 247H485L550 182H720L780 122H970"
+          />
+          <path
+            id="hero-circuit-c"
+            d="M0 540H190L265 465H435L505 395H690L750 335H930"
+          />
+          <path
+            id="hero-circuit-d"
+            d="M0 758H250L320 688H500L570 618H760"
+          />
+          <path
+            id="hero-circuit-e"
+            d="M530 0L470 60V145L395 220H300L250 270"
+          />
+          <path
+            id="hero-circuit-f"
+            d="M820 0V90L740 170H630L565 235"
+          />
+          <path
+            id="hero-circuit-g"
+            d="M1440 202H1220L1152 270H1020L950 340H850"
+          />
+          <path
+            id="hero-circuit-h"
+            d="M1440 438H1210L1132 516H980L910 516L840 586H690L620 656"
+          />
+          <path
+            id="hero-circuit-i"
+            d="M1440 682H1215L1140 757H1000L920 837H760"
+          />
+        </defs>
+
+        <g
+          fill="none"
+          stroke="#168bff"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeOpacity="0.48"
+          strokeWidth="1.5"
+        >
+          <use href="#hero-circuit-a" />
+          <use href="#hero-circuit-b" />
+          <use href="#hero-circuit-c" />
+          <use href="#hero-circuit-d" />
+          <use href="#hero-circuit-e" />
+          <use href="#hero-circuit-f" />
+          <use href="#hero-circuit-g" />
+          <use href="#hero-circuit-h" />
+          <use href="#hero-circuit-i" />
+        </g>
+
+        <g
+          className="hero-circuit-flow"
+          fill="none"
+          stroke="#22d3ee"
+          strokeLinecap="round"
+          strokeWidth="3"
+        >
+          <use href="#hero-circuit-a" />
+          <use href="#hero-circuit-b" />
+          <use href="#hero-circuit-c" />
+          <use href="#hero-circuit-d" />
+          <use href="#hero-circuit-e" />
+          <use href="#hero-circuit-f" />
+          <use href="#hero-circuit-g" />
+          <use href="#hero-circuit-h" />
+          <use href="#hero-circuit-i" />
+        </g>
+
+        <g
+          fill="#071226"
+          stroke="#168bff"
+          strokeWidth="1.75"
+        >
+          <circle cx="24" cy="132" r="6" />
+          <circle cx="280" cy="312" r="6" />
+          <circle cx="190" cy="540" r="6" />
+          <circle cx="320" cy="688" r="6" />
+          <circle cx="470" cy="145" r="6" />
+          <circle cx="740" cy="170" r="6" />
+          <circle cx="1152" cy="270" r="6" />
+          <circle cx="1132" cy="516" r="6" />
+          <circle cx="1140" cy="757" r="6" />
+          <circle cx="850" cy="340" r="6" />
+          <circle cx="690" cy="586" r="6" />
+        </g>
+
+        <g className="hero-circuit-nodes" fill="#22d3ee">
+          <circle cx="24" cy="132" r="2.5" />
+          <circle cx="280" cy="312" r="2.5" />
+          <circle cx="190" cy="540" r="2.5" />
+          <circle cx="320" cy="688" r="2.5" />
+          <circle cx="470" cy="145" r="2.5" />
+          <circle cx="740" cy="170" r="2.5" />
+          <circle cx="1152" cy="270" r="2.5" />
+          <circle cx="1132" cy="516" r="2.5" />
+          <circle cx="1140" cy="757" r="2.5" />
+          <circle cx="850" cy="340" r="2.5" />
+          <circle cx="690" cy="586" r="2.5" />
+        </g>
+      </svg>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-brand-electric/25 blur-3xl"
