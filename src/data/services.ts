@@ -7,7 +7,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Soporte técnico y mantenimiento",
     summary:
       "Atención a computadores lentos, formateo, instalación de programas y mantenimiento preventivo y correctivo.",
-    imageSrc: "/images/servicios/mantenimiento.png",
+    imageSrc: "/images/servicios/mantenimiento.webp",
     imageAlt: "Mantenimiento y soporte técnico de equipos",
   },
   {
@@ -16,7 +16,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Redes y conectividad",
     summary:
       "Configuración de Wi-Fi, routers, switches, impresoras en red y diagnóstico de conexiones.",
-    imageSrc: "/images/servicios/redes.jpeg",
+    imageSrc: "/images/servicios/redes.webp",
     imageAlt: "Redes y conectividad",
   },
   {
@@ -25,7 +25,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Desarrollo de software",
     summary:
       "Creación de aplicaciones y herramientas sencillas, adaptadas a necesidades específicas.",
-    imageSrc: "/images/servicios/desarrollo.jpeg",
+    imageSrc: "/images/servicios/desarrollo.webp",
     imageAlt: "Desarrollo de software",
   },
   {
@@ -34,7 +34,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Automatización de procesos",
     summary:
       "Optimización de tareas repetitivas mediante herramientas tecnológicas.",
-    imageSrc: "/images/servicios/automatizacion.jpeg",
+    imageSrc: "/images/servicios/automatizacion.webp",
     imageAlt: "Automatización de procesos",
   },
 ];

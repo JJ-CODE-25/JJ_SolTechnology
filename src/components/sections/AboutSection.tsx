@@ -49,7 +49,7 @@ export function AboutSection() {
         <div className="mt-4 flex items-center gap-4">
           <ScrollReveal delayMs={80} className="shrink-0">
             <Image
-              src="/images/jj.jpeg"
+              src="/images/jj.webp"
               alt="John Jairo Garzón Betancourt, fundador de JJ SolTechnology"
               width={1143}
               height={1376}

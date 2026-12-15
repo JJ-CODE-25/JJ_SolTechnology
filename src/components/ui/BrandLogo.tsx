@@ -16,7 +16,7 @@ const IMAGE_HEIGHT_CLASSES: Record<NonNullable<BrandLogoProps["size"]>, string> 
 };
 
 /**
- * Muestra el logotipo PNG original de JJ SolTechnology respetando sus
+ * Muestra el logotipo WebP original de JJ SolTechnology respetando sus
  * colores, transparencia y proporciones exactas (596x406).
  */
 export function BrandLogo({

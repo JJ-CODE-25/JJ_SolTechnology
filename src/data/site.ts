@@ -4,7 +4,7 @@ export const SITE_CONFIG: SiteConfig = {
   brand: {
     name: "JJ SolTechnology",
     slogan: "Tecnología que transforma.",
-    logoPath: "/images/logo.png",
+    logoPath: "/images/logo.webp",
     logoWidth: 596,
     logoHeight: 406,
   },

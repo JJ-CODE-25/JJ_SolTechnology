@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description: quoteDescription,
     images: [
       {
-        url: "/images/opengraph-image.png",
+        url: "/images/opengraph-image.webp",
         width: 1200,
         height: 630,
         alt: `${SITE_CONFIG.brand.name} — ${SITE_CONFIG.brand.slogan}`,
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${quoteTitle} | ${SITE_CONFIG.brand.name}`,
     description: quoteDescription,
-    images: ["/images/opengraph-image.png"],
+    images: ["/images/opengraph-image.webp"],
   },
 };
 
